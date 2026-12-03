@@ -12,6 +12,25 @@ const skillInput = document.getElementById("skill");
 const sortSelect = document.getElementById("sort");
 const countText = document.getElementById("count");
 const results = document.getElementById("results");
+const sortValue = document.getElementById("sortValue");
+
+const TRADES = ["Plumber", "Electrician", "Carpenter", "Painter", "Tiler", "Welder", "Computer technician", "AC technician", "Generator technician", "Mechanic"];
+const AREAS = ["Rumuokoro", "Rumuola", "Rumuigbo", "Eliozu", "Diobu", "GRA", "Trans Amadi", "Mile 1", "Mile 3", "Ada George", "Woji", "Choba", "Alakahia", "Aluu", "Rumuosi", "Ozuoba", "Iwofe"];
+
+// fills the second dropdown when "Trade" or "Location" is chosen
+function fillSortValue() {
+    const mode = sortSelect.value;
+    if (mode === "newest") {
+        sortValue.classList.add("is-hidden");
+        sortValue.innerHTML = "";
+        return;
+    }
+    const items = mode === "trade" ? TRADES : AREAS;
+    const first = mode === "trade" ? "All trades" : "All locations";
+    sortValue.innerHTML = '<option value="">' + first + "</option>" +
+        items.map(function (item) { return "<option>" + escapeText(item) + "</option>"; }).join("");
+    sortValue.classList.remove("is-hidden");
+}
 
 const avatarColors = ["#2a3d99", "#0b6e44", "#9b3d12", "#6b2f8f", "#14707a", "#a12a4d"];
 
@@ -102,14 +121,13 @@ function filterWorkers() {
             const text = (worker.name + " " + worker.skills.join(" ")).toLowerCase();
             if (!text.includes(query)) return false;
         }
+        const pick = sortValue.value;
+        if (pick && sortSelect.value === "trade" && worker.trade !== pick) return false;
+        if (pick && sortSelect.value === "location" && worker.area !== pick) return false;
         return true;
     });
 
-    if (sortSelect.value === "experience") {
-        list.sort(function (a, b) { return b.years - a.years; });
-    } else {
-        list.sort(function (a, b) { return b.id - a.id; });
-    }
+    list.sort(function (a, b) { return b.id - a.id; });
     return list;
 }
 
@@ -277,7 +295,11 @@ findForm.addEventListener("submit", function (event) {
 
 tradeSelect.addEventListener("change", showWorkers);
 areaSelect.addEventListener("change", showWorkers);
-sortSelect.addEventListener("change", showWorkers);
+sortSelect.addEventListener("change", function () {
+    fillSortValue();
+    showWorkers();
+});
+sortValue.addEventListener("change", showWorkers);
 skillInput.addEventListener("input", showWorkers);
 
 loadAndShow();

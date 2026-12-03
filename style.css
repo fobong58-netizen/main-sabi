@@ -970,3 +970,5 @@ body:has(.profile-modal[open]){
 .ph-close:hover{
     background: var(--blue-deep);
 }
+
+.is-hidden { display: none !important; }
