@@ -972,3 +972,21 @@ body:has(.profile-modal[open]){
 }
 
 .is-hidden { display: none !important; }
+
+/* ---------- Mobile: second sort dropdown goes under "Sort by" ---------- */
+@media (max-width: 600px) {
+    .sort {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .sort select#sort {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .sort select#sortValue {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
