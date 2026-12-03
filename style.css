@@ -986,7 +986,7 @@ body:has(.profile-modal[open]){
     }
 
     .sort select#sortValue {
-        flex: 1 1 100%;
+        padding-left: 10%;
         width: 80%;
     }
 }
